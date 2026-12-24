@@ -7,7 +7,7 @@ test('every upgrade and stack',()=>{for(let u of UPGRADES){let r=resolve({[u.id]
 test('offers',()=>{for(let r=1;r<=7;r++)for(let i=0;i<100;i++){let o=offers(r,{});assert.equal(new Set(o.map(u=>u.id)).size,5)}});
 test('extreme score finite',()=>{let r=resolve({exponential:4,extra:2,blackhole:1},0,0,6,true);assert.equal(r.mainCount,2**30);assert.equal(r.hits,r.mainCount);assert.equal(r.score,50*2**30)});
 test('rank',()=>assert.equal(rank(1e8),'INFINITY'));
-test('40 distinct upgrades',()=>{assert.equal(UPGRADES.length,40);assert.equal(new Set(UPGRADES.map(u=>u.id)).size,40)});
+test('44 distinct upgrades',()=>{assert.equal(UPGRADES.length,44);assert.equal(new Set(UPGRADES.map(u=>u.id)).size,44)});
 test('all upgrades evolve at three and remain finite',()=>{const {evolved,evolutionName}=require('./engine');for(const u of UPGRADES){const b={[u.id]:3};assert.ok(evolved(b,u.id));assert.ok(evolutionName(u.id));const r=resolve(b,0,0,2,true,()=>.2,{score:50,hits:1,misses:0,samples:[{x:0,y:0}]});assert.ok(Number.isFinite(r.score),u.id);assert.ok(r.samples.length<=200)}});
 test('named evolutions',()=>{assert.equal(stats({shotgun:3}).base,35);assert.equal(stats({machine:3}).factor,100);assert.equal(resolve({meteor:3},0,0,0,false).logical,201);assert.equal(stats({bigbull:3}).bullRadius,75);assert.equal(hit(0,-70,stats({bigbull:3})).label,'OUT BULL');assert.equal(new Set(regions(stats({bigbull:3})).map(p=>hit(p.x,p.y,stats({bigbull:3})).id)).size,42)});
 test('rewards once per run',()=>{const {rewardsFor}=require('./engine');let claimed=new Set();let r=rewardsFor(10000,'TON 80',claimed);assert.equal(r.length,4);r.forEach(x=>claimed.add(x.key));assert.equal(rewardsFor(10000,'TON 80',claimed).length,0)});
